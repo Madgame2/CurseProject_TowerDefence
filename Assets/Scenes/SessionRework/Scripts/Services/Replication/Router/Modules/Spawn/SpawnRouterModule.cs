@@ -12,7 +12,6 @@ namespace Scenes.SessionRework.Scripts.Services.Replication.Router.Modules.Spawn
     {
         public EventType ProcessedType => EventType.SpawnEvent;
         private readonly Dictionary<ObjectType, ISpawnModule> _modules = new Dictionary<ObjectType, ISpawnModule>();
-
         
         public SpawnRouterModule(IEnumerable<ISpawnModule> modules)
         {

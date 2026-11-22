@@ -76,7 +76,7 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Features.Systems
                 {
                     ref readonly var entry = ref obj.Entries[i];
 
-                    if (_lastProcesedTick >= entry.Tick)
+                    if (_lastProcesedTick > entry.Tick)
                         continue;
                     
                     _lastProcesedTick = entry.Tick;

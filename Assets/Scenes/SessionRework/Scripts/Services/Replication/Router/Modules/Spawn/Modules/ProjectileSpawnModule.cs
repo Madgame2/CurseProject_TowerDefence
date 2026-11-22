@@ -30,13 +30,6 @@ namespace Scenes.SessionRework.Scripts.Services.Replication.Router.Modules.Spawn
             {
                 Debug.LogException(ex);
             }
-            
-            
-            
-            //var projectile = Object.Instantiate(_projectileView, projectilePayload.Position, projectilePayload.Rotation);
-
-            //tempPrimitive.transform.position = projectilePayload.Position;
-            //tempPrimitive.transform.rotation = projectilePayload.Rotation;
         }
     }
 }

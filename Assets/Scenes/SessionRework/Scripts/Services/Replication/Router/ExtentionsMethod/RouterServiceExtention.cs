@@ -16,6 +16,7 @@ namespace Scenes.SessionRework.Scripts.Services.Replication.Router.ExtentionsMet
         {
             container.Bind<ISpawnModule>().To<PlayerSpawnModule>().AsSingle();
             container.Bind<ISpawnModule>().To<ProjectileSpawnModule>().AsSingle();
+            container.Bind<ISpawnModule>().To<NpcSpawnModule>().AsSingle();
             
             container.Bind<IRouterModule>().To<DespawnRouterModule>().AsSingle();
             container.Bind<IRouterModule>().To<GameplayRouterModule>().AsSingle();

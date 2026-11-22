@@ -6,7 +6,6 @@ using Scenes.SessionRework.Scripts.ECS_World.Factories.Player.Model;
 using Scenes.SessionRework.Scripts.Services.Replication.Events.Spawn.Payload;
 using Scenes.SessionRework.Scripts.Services.Replication.Models;
 using Scenes.SessionRework.Scripts.Services.Replication.Router.Modules.Spawn.Modules.Base;
-using UnityEngine.LightTransport;
 
 namespace Scenes.SessionRework.Scripts.Services.Replication.Router.Modules.Spawn.Modules
 {
