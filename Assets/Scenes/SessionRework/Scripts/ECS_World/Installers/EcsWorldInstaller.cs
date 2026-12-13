@@ -2,8 +2,10 @@ using Zenject;
 using Scellecs.Morpeh;
 using Scenes.SessionRework.Scripts.ECS_World.Features;
 using Scenes.SessionRework.Scripts.ECS_World.Features.Core.Characters;
+using Scenes.SessionRework.Scripts.ECS_World.Features.Core.Despawn;
 using Scenes.SessionRework.Scripts.ECS_World.Features.Core.GlobalGamePlayState;
 using Scenes.SessionRework.Scripts.ECS_World.Features.Core.Input;
+using Scenes.SessionRework.Scripts.ECS_World.Features.Core.NPC;
 using Scenes.SessionRework.Scripts.ECS_World.Features.Core.Projectiles;
 using Scenes.SessionRework.Scripts.ECS_World.Features.GamePlay.Default.AlternativeAction;
 using Scenes.SessionRework.Scripts.ECS_World.Features.GamePlay.Default.FocusPlayerLookFeature;
@@ -22,7 +24,7 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Installers
             var fixedUpdateGroup = world.CreateSystemsGroup();
             var lateUpdateGroup = world.CreateSystemsGroup();
             
-            
+            DespawnFeature.AddFeature(world, updateGroup, container);
             GlobalGamePlayStateFeature.AddFeature(world, updateGroup, container);
             InputFeature.AddFeature(world, updateGroup, container);
             PlayersCinematicFeature.AddFeature(world, updateGroup, container);
@@ -32,6 +34,8 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Installers
             CharactersFeature.AddFeature(world, updateGroup, container);
             SyncEcsWithUnityFeature.AddFeature(world, updateGroup, container);
 
+            NpcFeature.AddFeature(world, updateGroup, container);
+            
             ProjectilesCoreFeature.AddFeature(world, updateGroup, container);
             
             PrimaryActionFeature.AddFeature(world, updateGroup, container);

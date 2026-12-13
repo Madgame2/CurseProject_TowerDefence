@@ -1,5 +1,7 @@
 using Scenes.SessionRework.Scripts.ECS_World.Factories.Interfaces;
 using Scenes.SessionRework.Scripts.ECS_World.Factories.Player;
+using Scenes.SessionRework.Scripts.ECS_World.Services.EntityStorage.Implementation;
+using Scenes.SessionRework.Scripts.ECS_World.Services.EntityStorage.Interfaces;
 using Scenes.SessionRework.Scripts.ECS_World.Services.ProjectileSpawner.ExtentionsMethods;
 using Scenes.SessionRework.Scripts.EntryPoints;
 using Scenes.SessionRework.Scripts.GameWorld.Core.Data;
@@ -15,9 +17,13 @@ using Scenes.SessionRework.Scripts.GameWorld.Providers;
 using Scenes.SessionRework.Scripts.Player;
 using Scenes.SessionRework.Scripts.Player.Interfaces;
 using Scenes.SessionRework.Scripts.Player.View;
+using Scenes.SessionRework.Scripts.Services.ObjectsPool.Implementation;
+using Scenes.SessionRework.Scripts.Services.ObjectsPool.Interfaces;
 using Scenes.SessionRework.Scripts.Services.Replication.Router.ExtentionsMethod;
 using Scenes.SessionRework.Scripts.Services.Replication.Router.Implementation;
 using Scenes.SessionRework.Scripts.Services.Replication.Router.Interfaces;
+using Scenes.SessionRework.Scripts.Services.Spawn.Implementation;
+using Scenes.SessionRework.Scripts.Services.Spawn.Interface;
 using Zenject;
 
 namespace Installers
@@ -58,6 +64,7 @@ namespace Installers
             
             Container.Bind<IPlayableCharacterView>().To<PlayableCharacterView>().AsSingle();
             Container.Bind<IPlayerFactory>().To<PlayerFactory>().AsSingle();
+            Container.Bind<IEntityStorage>().To<EntityInMemoryStorage>().AsSingle();
             
             Container.Bind<PlayersInitializer>().AsSingle();
             

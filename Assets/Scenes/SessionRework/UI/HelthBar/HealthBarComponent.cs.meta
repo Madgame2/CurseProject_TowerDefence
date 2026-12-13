@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: ef82a11d84e5d9f4dace28369d8724a8
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _hpViewPrefab: {fileID: 7827859737368906462, guid: 7f79f0c956f5132499d76d783f4782be, type: 3}
+  - _hpView: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

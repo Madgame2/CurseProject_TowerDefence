@@ -22,6 +22,14 @@ using Scenes.SessionRework.Scripts.GameWorld.Graph.Nodes.Factory;
 using Scenes.SessionRework.Scripts.GameWorld.Pool;
 using Scenes.SessionRework.Scripts.GameWorld.View;
 using Scenes.SessionRework.Scripts.Player.View;
+using Scenes.SessionRework.Scripts.Services.Despawner.Implementation;
+using Scenes.SessionRework.Scripts.Services.Despawner.Interfaces;
+using Scenes.SessionRework.Scripts.Services.ObjectsPool.Implementation;
+using Scenes.SessionRework.Scripts.Services.ObjectsPool.Interfaces;
+using Scenes.SessionRework.Scripts.Services.PrefabsStorage.Interfaces;
+using Scenes.SessionRework.Scripts.Services.PrefabsStorage.Meta;
+using Scenes.SessionRework.Scripts.Services.Spawn.Implementation;
+using Scenes.SessionRework.Scripts.Services.Spawn.Interface;
 using UnityEngine;
 using Zenject;
 
@@ -35,6 +43,8 @@ namespace Installers
         [SerializeField] private CameraView _cameraView;
         [SerializeField] private StateMachineConfig _cameraStateMachineConfig;
         [SerializeField] private ProjectileView _projectileView;
+        [SerializeField] private PrefabsConfigDefenition _prefabsConfig;
+        
         
         public override void InstallBindings()
         {
@@ -44,6 +54,10 @@ namespace Installers
             Container.BindInstance(_cameraView);
             Container.BindInstance(_cameraStateMachineConfig);
             Container.BindInstance(_projectileView);
+            Container.Bind<IPrefabStorage>()
+                .FromInstance(_prefabsConfig)
+                .AsSingle();
+
             
             Container.Bind<GraphReader>().AsSingle();
             Container.BindInterfacesAndSelfTo<SceneStateMachine<SessionReworkScene>>().AsSingle().NonLazy();
@@ -81,6 +95,10 @@ namespace Installers
 
             Container.Bind<IDecorationRulesParser>().To<DecorationRulesParser>().AsTransient();
             Container.Bind<IWorldInitializer>().To<WorldInitializer>().AsTransient();
+            
+            Container.BindInterfacesAndSelfTo<GameObjectsPool>().AsSingle().NonLazy();
+            Container.Bind<ISpawner>().To<Spawner>().AsSingle();
+            Container.Bind<IDespawner>().To<GameobjectDespawner>().AsSingle();
             
             Container.BindInterfacesAndSelfTo<WorldContainerLifecycle>()
                 .AsSingle()

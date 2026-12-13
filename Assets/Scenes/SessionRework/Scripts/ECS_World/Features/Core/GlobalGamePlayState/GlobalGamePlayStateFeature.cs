@@ -16,6 +16,7 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Features.Core.GlobalGamePlaySta
 
         private static void AddSystems(World world, SystemsGroup updateGroup, DiContainer container)
         {
+            //updateGroup.AddSystem(container.Instantiate<ApplyReqestForDetachingSystem>());
             updateGroup.AddSystem(container.Instantiate<SetGamePlayStateToDefaultSystem>());
         }
 

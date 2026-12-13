@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.InteropServices;
+using Scenes.SessionRework.Scripts.Network.DTO.EntityStates.State.Npc;
 using Scenes.SessionRework.Scripts.Network.DTO.EntityStates.State.Projectile;
 using Scenes.SessionRework.Scripts.Services.Replication.Models;
 using UnityEngine;
@@ -15,11 +16,15 @@ namespace Scenes.SessionRework.Scripts.Network.DTO.EntityStates.State
         [FieldOffset(1)]
         public ProjectileState projectile;
 
+        [FieldOffset(1)]
+        public HpcState Npc;
+        
         public readonly int GetSize()
         {
             return 1 + (objectType switch
             {
                 ObjectType.Projectile => projectile.GetSize(),
+                ObjectType.Npc => Npc.GetSize(),
                 _ => throw new NotSupportedException(
                     $"Unsupported entity type: {objectType}")
             });
@@ -37,6 +42,7 @@ namespace Scenes.SessionRework.Scripts.Network.DTO.EntityStates.State
             return 1 + (objectType switch
             {
                 ObjectType.Projectile => projectile.WriteTo(destination.Slice(1)),
+                ObjectType.Npc => Npc.WriteTo(destination.Slice(1)),
                 _ => throw new NotSupportedException(
                     $"Unsupported entity type: {objectType}")
             });
@@ -52,6 +58,7 @@ namespace Scenes.SessionRework.Scripts.Network.DTO.EntityStates.State
             return 1 + (objectType switch
             {
                 ObjectType.Projectile => projectile.ReadFrom(source.Slice(1)),
+                ObjectType.Npc => Npc.ReadFrom(source.Slice(1)),
                 _ => throw new NotSupportedException(
                     $"Unsupported entity type: {objectType}")
             });

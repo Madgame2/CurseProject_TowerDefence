@@ -2,6 +2,7 @@ using Scellecs.Morpeh;
 using Scenes.SessionRework.Scripts.ECS_World.Components.Common;
 using Scenes.SessionRework.Scripts.ECS_World.Components.Geometry;
 using Scenes.SessionRework.Scripts.ECS_World.Features.Core.Projectiles.Components;
+using Scenes.SessionRework.Scripts.Services.Spawn.Interface;
 using Zenject;
 
 namespace Scenes.SessionRework.Scripts.ECS_World.Features.Core.Projectiles.Systems
@@ -18,12 +19,14 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Features.Core.Projectiles.Syste
         
         private ProjectileView _projectilePrefab;
         private IInstantiator _instantiator;
+        private ISpawner _spawner;
         
-        public SpawnUnityObjectsSystem(World world, ProjectileView projectilePrefab, IInstantiator instantiator)
+        public SpawnUnityObjectsSystem(World world, ProjectileView projectilePrefab, IInstantiator instantiator, ISpawner spawner)
         {
             World = world;
             _projectilePrefab = projectilePrefab;
             _instantiator = instantiator;
+            _spawner = spawner;
         }
 
         public void OnAwake()
@@ -46,7 +49,7 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Features.Core.Projectiles.Syste
             {
                 var prefabComponent = _projectilePrefabStash.Get(projectileEntity);
                 
-                var spawnedProjectile = _instantiator.InstantiatePrefab(_projectilePrefab);
+                var spawnedProjectile = _spawner.Spawn(_projectilePrefab);
                 _unityViewStash.Set(projectileEntity, new UnityViewComponent
                 {
                     GameObject = spawnedProjectile.gameObject,

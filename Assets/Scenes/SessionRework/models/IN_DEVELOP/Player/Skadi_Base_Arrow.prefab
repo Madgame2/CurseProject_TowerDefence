@@ -71,6 +71,8 @@ GameObject:
   - component: {fileID: 4517000444443259844}
   - component: {fileID: 513153734582942582}
   - component: {fileID: 83159806813575601}
+  - component: {fileID: 7709505548237218589}
+  - component: {fileID: -2217462220886603692}
   m_Layer: 0
   m_Name: Skadi_Base_Arrow
   m_TagString: Untagged
@@ -165,3 +167,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scenes.SessionRework.Scripts.Network.Meta.NetObjectDefinition
   _objectType: 0
   _objectName: Arrow_deffoult
+--- !u!114 &7709505548237218589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5410891612791382408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24948307ae289e846b7e2fd4de9f336f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileView
+--- !u!114 &-2217462220886603692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5410891612791382408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87c6de7408b5fc24d9ef4ae117cfcca5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttachedProjectile

@@ -1,6 +1,7 @@
 using Scellecs.Morpeh;
 using Scenes.SessionRework.Scripts.ECS_World.Components.Common;
 using Scenes.SessionRework.Scripts.ECS_World.Components.Geometry;
+using Scenes.SessionRework.Scripts.ECS_World.Features.Core.CommonComponents;
 using Scenes.SessionRework.Scripts.ECS_World.Features.Core.Projectiles.Components;
 using UnityEngine;
 
@@ -32,6 +33,7 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Features.Core.Projectiles.Syste
                 .With<PositionComponent>()
                 .With<RotationComponent>()
                 .With<UnityViewComponent>()
+                .Without<DetachedFromUnityWorldTag>()
                 .Build();
             
             _positionStash = World.GetStash<PositionComponent>();

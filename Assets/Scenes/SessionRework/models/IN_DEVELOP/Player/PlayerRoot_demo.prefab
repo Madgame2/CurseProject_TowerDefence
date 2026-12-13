@@ -771,6 +771,7 @@ GameObject:
   - component: {fileID: 8328618446120714940}
   - component: {fileID: 2105472431119565405}
   - component: {fileID: 122187164313523823}
+  - component: {fileID: 2432796104800923763}
   m_Layer: 0
   m_Name: PlayerRoot_demo
   m_TagString: Untagged
@@ -832,6 +833,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scenes.SessionRework.Scripts.Network.Meta.NetObjectDefinition
   _objectType: 0
   _objectName: Skadi_character
+--- !u!114 &2432796104800923763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499951798311307256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f633cf98ef02478098ec11f9d86eb835, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scenes.SessionRework.Scripts.Services.ObjectsPool.Providers.ObjectPoolProvider
+  _poolConfigs:
+  - {fileID: 11400000, guid: 382991f4d292d7246a8d1e6e3c1a8e48, type: 2}
 --- !u!1 &1521230932392660240
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,8 +4,10 @@ using Scellecs.Morpeh;
 using Scenes.SessionRework.Scripts.ECS_World.Components.Common;
 using Scenes.SessionRework.Scripts.ECS_World.Components.Geometry;
 using Scenes.SessionRework.Scripts.ECS_World.Features.Core.Projectiles.Components;
+using Scenes.SessionRework.Scripts.ECS_World.Services.EntityStorage.Interfaces;
 using Scenes.SessionRework.Scripts.Network.DTO;
 using Scenes.SessionRework.Scripts.Network.DTO.EntityStates;
+using Scenes.SessionRework.Scripts.Network.DTO.EntityStates.State.Npc;
 using Scenes.SessionRework.Scripts.Network.DTO.EntityStates.State.Projectile;
 using Scenes.SessionRework.Scripts.Services.Replication.Models;
 using UnityEngine;
@@ -17,15 +19,20 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Features.Systems
         public World World { get; set; }
         
         private INetworkClient _networkClient;
+        private IEntityStorage  _entityStorage;
+        
         private Filter _projectileFilter;
         private Stash<PositionComponent> _positionStash;
         private Stash<RotationComponent> _rotationStash;
+        private Stash<VelocityComponent> _velocityStash;
         private Stash<IDComponent> _idStash;
-
-        public NetworkEnityStateApplySystem(World world, INetworkClient networkClient)
+        private Stash<HpComponent> _hpStash;
+        
+        public NetworkEnityStateApplySystem(World world, INetworkClient networkClient, IEntityStorage entityStorage)
         {
             World = world;
             _networkClient = networkClient;
+            _entityStorage = entityStorage;
         }
         
         public void OnAwake()
@@ -35,10 +42,11 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Features.Systems
             _rotationStash = World.GetStash<RotationComponent>();
             _positionStash = World.GetStash<PositionComponent>();
             _idStash  = World.GetStash<IDComponent>();
-
+            _hpStash = World.GetStash<HpComponent>();
+            _velocityStash = World.GetStash<VelocityComponent>();
+            
             _projectileFilter = World.Filter
                 .With<IDComponent>()
-                .With<ProjectileTag>()
                 .With<PositionComponent>()
                 .With<RotationComponent>()
                 .Build();
@@ -68,11 +76,35 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Features.Systems
                     case ObjectType.Projectile:
                         ProcessprojectileState(entityState.projectile);
                         break;
+                    case ObjectType.Npc:
+                        ProcessNpcState(entityState.Npc);
+                        break;
                     
                     default:
                         Debug.LogError("unsuported type in paket :" + entityState.objectType);
                         break;
                 }
+            }
+        }
+
+        private void ProcessNpcState(HpcState entityStateNpc)
+        {
+            var entity = _entityStorage.Get(entityStateNpc.ObjectId);
+            
+            ref var rotationComponent =ref _rotationStash.Get(entity);
+            ref var positionComponent = ref _positionStash.Get(entity);
+            
+            positionComponent.Position = entityStateNpc.Position;
+            rotationComponent.Rotation = entityStateNpc.Rotation;
+
+            _velocityStash.Set(entity,new VelocityComponent{WorldVelocity = entityStateNpc.Velocity});
+            
+            if (_hpStash.Has(entity))
+            {
+                ref var hpComponent = ref _hpStash.Get(entity);
+                
+                if (entityStateNpc.CurentHp > -1)
+                    hpComponent.CurrentHp = entityStateNpc.CurentHp;
             }
         }
 

@@ -8,10 +8,12 @@ using Scenes.SessionRework.Scripts.ECS_World.Components.Players;
 using Scenes.SessionRework.Scripts.ECS_World.Components.Simulation;
 using Scenes.SessionRework.Scripts.ECS_World.Factories.Interfaces;
 using Scenes.SessionRework.Scripts.ECS_World.Factories.Player.Model;
+using Scenes.SessionRework.Scripts.ECS_World.Services.EntityStorage.Interfaces;
 using Scenes.SessionRework.Scripts.GameWorld.Core;
 using Scenes.SessionRework.Scripts.Player.Enums;
 using Scenes.SessionRework.Scripts.Player.Interfaces;
 using Scenes.SessionRework.Scripts.Player.View;
+using Scenes.SessionRework.Scripts.Services.Spawn.Interface;
 using UnityEngine;
 using Zenject;
 
@@ -23,7 +25,9 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Factories.Player
         [Inject] private PlayerView _playerView;
         [Inject] private IPlayableCharacterView _characterView;
         [Inject] private DiContainer _diContainer;
-
+        [Inject] private ISpawner _spawner;
+        [Inject] private IEntityStorage _entityStorage;
+        
         private readonly Stash<IDComponent> _idStash;
         private readonly Stash<PositionComponent> _positionStash;
         private readonly Stash<PlayerComponent> _playerStash;
@@ -37,6 +41,7 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Factories.Player
         private readonly Stash<CharacterState>  _characterStateStash;
         //private readonly Stash<HealthComponent> _healthStash;
 
+        
         public PlayerFactory(World world)
         {
             _world = world;
@@ -58,7 +63,8 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Factories.Player
         public Scellecs.Morpeh.Entity CreatePlayer(PlayerData data)
         {
             var entity = _world.CreateEntity();
-
+            _entityStorage.Add(data.ObjectId, entity);
+            
             InitializeBaseComponents(entity, data);
             var playerView = InitializeView(entity,data);
 
@@ -106,7 +112,7 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Factories.Player
 
         private PlayerView InitializeView(Scellecs.Morpeh.Entity entity, PlayerData data)
         {
-            var viewObject = Object.Instantiate(_playerView).GetComponent<PlayerView>();
+            var viewObject = _spawner.Spawn(_playerView);
 
             _playerStash.Set(entity, new PlayerComponent
             {

@@ -13,6 +13,7 @@ namespace Scenes.SessionRework.Scripts.ECS_World.Features.Core.Projectiles
 
         private static void AddSystems(World world, SystemsGroup updateGroup, DiContainer container)
         {
+            updateGroup.AddSystem(container.Instantiate<DespawnProjectileSystem>());
             updateGroup.AddSystem(container.Instantiate<SpawnUnityObjectsSystem>());
             updateGroup.AddSystem(container.Instantiate<SyncWithUnitySystem>());
         }

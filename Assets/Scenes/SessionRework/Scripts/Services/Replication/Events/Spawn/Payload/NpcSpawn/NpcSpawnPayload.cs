@@ -9,9 +9,16 @@ namespace Scenes.SessionRework.Scripts.Services.Replication.Events.Spawn.Payload
     {
         public Vector3 Position;
         public Quaternion Rotation;
+        public float HP;
+        public ushort PrefabId;
         public NpcType RelationshipType;
 
-        public const int Size = 29;
+        public const int Size =
+            3 * 4 +     // Vector3
+            4 * 4 +     //Quaternion
+            4 +         //HP
+            2 +         //PreafabId
+            1;          //NpcType
         
         public int ReadFrom(ReadOnlySpan<byte> source)
         {
@@ -21,9 +28,10 @@ namespace Scenes.SessionRework.Scripts.Services.Replication.Events.Spawn.Payload
             int offset = 0;
 
             Position = ReadVector3(source, ref offset);
-
             Rotation = ReadQuaternion(source, ref offset);
-
+            HP = ReadFloat(source, ref offset);
+            PrefabId = ReadUShort(source, ref offset);
+            
             RelationshipType = (NpcType)source[offset++];
 
             return offset;
@@ -37,9 +45,10 @@ namespace Scenes.SessionRework.Scripts.Services.Replication.Events.Spawn.Payload
             int offset = 0;
 
             WriteVector3(destination, ref offset, Position);
-
             WriteQuaternion(destination, ref offset, Rotation);
-
+            WriteFloat(destination, ref offset, HP);
+            WriteUShort(destination, ref offset, PrefabId);
+            
             destination[offset++] = (byte)RelationshipType;
 
             return offset;
@@ -79,7 +88,15 @@ namespace Scenes.SessionRework.Scripts.Services.Replication.Events.Spawn.Payload
 
             return value;
         }
-        
+
+        private static ushort ReadUShort(ReadOnlySpan<byte> source, ref int offset)
+        {
+            ushort value = BinaryPrimitives.ReadUInt16LittleEndian(source.Slice(offset, 2));
+
+            offset += 2;
+
+            return value;
+        }
         
         private static void WriteVector3(
             Span<byte> destination,
@@ -100,6 +117,12 @@ namespace Scenes.SessionRework.Scripts.Services.Replication.Events.Spawn.Payload
             WriteFloat(destination, ref offset, value.y);
             WriteFloat(destination, ref offset, value.z);
             WriteFloat(destination, ref offset, value.w);
+        }
+        
+        private static void WriteUShort(Span<byte> destination, ref int offset, ushort value)
+        {
+            BinaryPrimitives.WriteUInt16LittleEndian(
+                destination.Slice(offset, 2), value);
         }
         
         private static void WriteFloat(
